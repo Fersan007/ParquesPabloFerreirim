@@ -1,19 +1,184 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     tools:context=".MainActivity">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+    <include
+        android:id="@+id/materialToolbar"
+        layout="@layout/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+
+            <ImageView
+                android:id="@+id/imageView"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="16dp"
+                android:contentDescription="Imágen Parque"
+                android:scaleType="fitCenter"
+                android:src="@drawable/parqueuno" />
+
+            <EditText
+                android:id="@+id/etNombre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:autofillHints="name"
+                android:hint="Nombre del parque"
+                android:imeOptions="actionNext"
+                android:inputType="textCapWords"
+                android:minHeight="48dp"/>
+
+            <EditText
+                android:id="@+id/etDescripcion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:hint="Descripción"
+                android:importantForAutofill="no"
+                android:inputType="textMultiLine|textCapSentences"
+                android:minHeight="48dp" />
+
+            <EditText
+                android:id="@+id/etTelefono"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:autofillHints="phone"
+                android:hint="Teléfono"
+                android:imeOptions="actionNext"
+                android:inputType="phone"
+                android:minHeight="48dp" />
+
+            <EditText
+                android:id="@+id/etWeb"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:hint="Sitio Web"
+                android:imeOptions="actionDone"
+                android:importantForAutofill="no"
+                android:inputType="textUri"
+                android:minHeight="48dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    tools:ignore="Suspicious0dp">
+
+                    <TextView
+                        android:id="@+id/tvApertura"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:labelFor="@+id/spApertura"
+                        android:text="Hora de apertura"
+                        android:textSize="12sp"/>
+
+                    <Spinner
+                        android:id="@+id/spApertura"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:entries="@array/horas" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvCierre"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:labelFor="@id/spCierre"
+                        android:text="Hora de cierre"
+                        android:textSize="12sp" />
+
+                    <Spinner
+                        android:id="@+id/spCierre"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:entries="@array/horas" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvActividades"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:text="Actividades"
+                android:textStyle="bold" />
+
+            <CheckBox
+                android:id="@+id/cbZonaDeportiva"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Zona deportiva" />
+
+            <CheckBox
+                android:id="@+id/cbParqueInfantil"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Parque infantil" />
+
+            <CheckBox
+                android:id="@+id/cbBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Bar" />
+
+            <!-- Espacio flexible: ocupa el hueco libre y deja el botón al final de la pantalla.
+                 Si el formulario no cabe (pantalla pequeña o teclado abierto) mide 24dp
+                 y el ScrollView permite desplazarse hasta el botón. -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:minHeight="24dp" />
+
+            <!-- Botón Guardar (de momento no guarda los datos) -->
+            <Button
+                android:id="@+id/btnGuardar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:text="Guardar" />
+        </LinearLayout>
+    </ScrollView>
+
+
+</LinearLayout>
